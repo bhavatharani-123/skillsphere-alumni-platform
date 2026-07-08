@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Placement Interview Simulator — SkillSphere</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-[#F8FAFC]">
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand">
+      Skill<span>Sphere</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="alumni-dashboard.html">Mentorship Matcher</a></li>
+      <li><a href="roadmap.html">AI Roadmap</a></li>
+      <li><a href="simulation.html" class="active">Placement Simulator</a></li>
+    </ul>
+    <div>
+      <span id="user-display" class="text-sm text-slate-300 mr-4 font-medium">Demo Student</span>
+      <button onclick="ApiClient.logout()" class="btn-secondary text-white border-white/40 text-xs px-3 py-1">Logout</button>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-6 py-8 space-y-8">
+    
+    <!-- Banner -->
+    <div class="card bg-gradient-to-r from-[#0B1E3F] to-[#16366E] text-white p-8 space-y-2 shadow-xl">
+      <div class="flex justify-between items-center">
+        <h1 class="text-3xl font-bold text-white">Placement Interview Simulator</h1>
+        <span class="badge badge-success text-xs">Active SQLite Bank & C++ Sandbox</span>
+      </div>
+      <p class="text-slate-300 text-sm">Practice timed technical MCQs stored in SQLite and test live code in our secure C++ execution environment.</p>
+      
+      <!-- Tab Buttons -->
+      <div class="flex gap-4 pt-4 border-t border-white/15">
+        <button id="tab-btn-mcq" class="btn-teal px-6 py-2 text-sm font-bold shadow">
+          1. Timed MCQ Assessment (10 Qs)
+        </button>
+        <button id="tab-btn-sandbox" class="btn-secondary text-white border-white/40 hover:bg-white/10 px-6 py-2 text-sm font-bold">
+          2. C++ Code Sandbox (Stretch Goal)
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB 1: MCQ ASSESSMENT -->
+    <section id="tab-section-mcq" class="space-y-6">
+      
+      <!-- Timer & Controls Bar -->
+      <div class="card bg-white p-4 flex justify-between items-center border-l-4 border-[#0E7C86]">
+        <div class="flex items-center gap-3">
+          <svg class="w-6 h-6 text-[#0E7C86]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Time Remaining</span>
+            <div id="timer-display" class="text-2xl font-bold text-[#0B1E3F] font-mono">15:00</div>
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <button id="btn-restart-mcq" class="btn-secondary text-xs px-4 py-2 border-slate-300">Generate New 10 Questions</button>
+          <button id="btn-submit-mcq" class="btn-primary text-xs px-6 py-2 bg-[#16A34A] hover:bg-green-700">Submit Assessment &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Questions List -->
+      <div id="mcq-questions-container" class="space-y-6">
+        <div class="p-8 text-center text-slate-500 font-medium">Loading random MCQ bank from C++ SQLite database...</div>
+      </div>
+
+      <!-- Results & Feedback Panel (Hidden initially) -->
+      <div id="mcq-results-panel" class="card bg-white border-2 border-[#0E7C86] p-8 space-y-6 hidden animate-fade-in">
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 border-b border-slate-200 pb-6">
+          <div>
+            <h2 class="text-2xl font-bold text-[#0B1E3F]">Assessment Performance Report</h2>
+            <p class="text-sm text-slate-500 mt-0.5">Calculated by C++ backend engine and stored in <code class="bg-slate-100 px-1">mcq_submissions</code> table.</p>
+          </div>
+          <div class="text-center bg-slate-50 p-4 rounded-xl border border-slate-200 min-w-[160px]">
+            <div class="text-xs font-bold uppercase text-slate-500">Your Score</div>
+            <div id="score-display" class="text-3xl font-bold text-[#0E7C86]">8 / 10</div>
+            <div id="score-percentage" class="text-xs font-semibold text-[#16A34A]">80% Proficiency</div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-base font-bold text-[#0B1E3F] flex items-center gap-2">
+            <svg class="w-5 h-5 text-[#D97706]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            Review & Explanations for Incorrect Answers:
+          </h3>
+          <div id="feedback-list" class="space-y-2 text-sm text-slate-700">
+            <!-- Dynamic feedback items -->
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- TAB 2: C++ CODE SANDBOX (STRETCH GOAL) -->
+    <section id="tab-section-sandbox" class="space-y-6 hidden">
+      <div class="card space-y-6">
+        <div class="flex justify-between items-start border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-xl font-bold text-[#0B1E3F]">Interactive C++ Code Execution Sandbox</h2>
+            <p class="text-sm text-slate-500 mt-1">Write, compile, and execute C++ snippets server-side in our isolated sandbox environment.</p>
+          </div>
+          <span class="badge badge-navy text-xs">Stretch Goal</span>
+        </div>
+
+        <!-- Sandbox Problem Prompt -->
+        <div class="bg-slate-50 border border-slate-200 p-4 rounded-lg space-y-2 text-sm">
+          <div class="font-bold text-[#0B1E3F]">Problem Statement: Custom Object Formatter</div>
+          <p class="text-slate-600">
+            Write a C++ program that prints exactly <code class="font-bold text-[#0E7C86]">Hello, SkillSphere!</code> to stdout. Our automated interview grader will verify syntax correctness and execution output.
+          </p>
+        </div>
+
+        <!-- Editor Area -->
+        <div class="space-y-2">
+          <div class="flex justify-between items-center text-xs font-semibold text-slate-600">
+            <span>Source Code (C++17): <code class="bg-slate-100 px-1 rounded">main.cpp</code></span>
+            <span>Compiler: <code class="text-[#0E7C86]">g++ -O0</code></span>
+          </div>
+          <textarea id="sandbox-editor" class="form-input font-mono text-sm h-64 bg-slate-900 text-green-400 p-4 leading-relaxed focus:border-[#0E7C86]">#include <iostream>
+#include <string>
+
+class Greeter {
+private:
+    std::string target;
+public:
+    explicit Greeter(const std::string& name) : target(name) {}
+    void sayHello() const {
+        std::cout << "Hello, " << target << "!" << std::endl;
+    }
+};
+
+int main() {
+    // OOP Encapsulation demonstration for interview evaluation
+    Greeter greeter("SkillSphere");
+    greeter.sayHello();
+    return 0;
+}
+</textarea>
+        </div>
+
+        <!-- Sandbox Controls -->
+        <div class="flex justify-between items-center pt-2">
+          <button id="btn-reset-code" class="btn-secondary text-xs px-4 py-2 border-slate-300">Reset Sample Code</button>
+          <button id="btn-run-code" class="btn-teal px-8 py-3 text-sm font-bold shadow flex items-center gap-2">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+            Compile & Run Server-Side &rarr;
+          </button>
+        </div>
+
+        <!-- Output Terminal Window -->
+        <div class="space-y-2 pt-4 border-t border-slate-200">
+          <div class="flex justify-between items-center text-xs font-semibold text-slate-600">
+            <span>Server Terminal Output:</span>
+            <span id="sandbox-status-badge" class="badge badge-navy text-[10px]">Ready</span>
+          </div>
+          <pre id="sandbox-output" class="bg-slate-900 text-slate-300 font-mono text-xs p-4 rounded-lg min-h-[120px] overflow-x-auto whitespace-pre-wrap leading-relaxed">// Terminal ready. Click 'Compile & Run Server-Side' to execute code in C++ backend...</pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 SkillSphere Platform • Computer Science Academic Capstone Project</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/simulation.js"></script>
+</body>
+</html>

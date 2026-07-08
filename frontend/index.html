@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillSphere — Career & Alumni Mentorship Platform</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Custom Corporate Design System CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-[#F8FAFC]">
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand">
+      Skill<span>Sphere</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="alumni-dashboard.html">Mentorship Matcher</a></li>
+      <li><a href="roadmap.html">AI Roadmap</a></li>
+      <li><a href="simulation.html">Placement Simulator</a></li>
+    </ul>
+    <div class="flex items-center gap-3">
+      <button id="btn-open-login" class="btn-secondary text-white border-white hover:bg-white/10">Log In</button>
+      <button id="btn-open-signup" class="btn-teal">Get Started</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="max-w-6xl mx-auto px-6 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center">
+    <div class="space-y-6 animate-fade-in">
+      <div class="inline-block px-3 py-1 bg-[#0E7C86]/10 text-[#0E7C86] font-semibold text-xs rounded-full uppercase tracking-wider">
+        Final-Year C++ OOP Capstone Project
+      </div>
+      <h1 class="text-4xl md:text-5xl font-bold leading-tight">
+        Bridge the Gap Between <span class="text-[#0E7C86]">Academic Learning</span> & Industry Reality.
+      </h1>
+      <p class="text-lg text-[#64748B] leading-relaxed">
+        SkillSphere leverages advanced weighted overlap algorithms and AI gap-diffing to connect final-year CS students with verified alumni mentors across elite tech giants.
+      </p>
+      <div class="flex flex-wrap gap-4 pt-2">
+        <a href="alumni-dashboard.html" class="btn-primary text-base px-6 py-3">
+          Explore Mentors
+          <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+        <a href="onboarding.html" class="btn-secondary text-base px-6 py-3 border-[#0B1E3F]">
+          Create Profile
+        </a>
+      </div>
+      <div class="flex items-center gap-6 pt-4 border-t border-slate-200 text-sm text-[#64748B]">
+        <div><strong class="text-[#0B1E3F] font-bold text-base">C++17</strong> Backend Engine</div>
+        <div><strong class="text-[#0B1E3F] font-bold text-base">Crow</strong> Micro-Framework</div>
+        <div><strong class="text-[#0B1E3F] font-bold text-base">SQLite</strong> ACID Database</div>
+      </div>
+    </div>
+    
+    <!-- Hero Feature Illustration Card -->
+    <div class="card p-8 bg-gradient-to-br from-[#0B1E3F] to-[#132E5E] text-white space-y-6 relative overflow-hidden shadow-2xl">
+      <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-[#0E7C86]/20 rounded-full blur-2xl"></div>
+      <div class="flex justify-between items-center pb-4 border-b border-white/10">
+        <div class="font-semibold tracking-wide text-sm text-[#0E7C86] uppercase">Real-Time Mentor Matching</div>
+        <span class="badge badge-success text-xs">84% Match</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-full bg-[#0E7C86] flex items-center justify-center font-bold text-lg">
+          DV
+        </div>
+        <div>
+          <h3 class="text-white font-bold text-lg">Dr. Samantha Vance</h3>
+          <p class="text-slate-300 text-sm">Senior SDE @ Google • Cloud Systems</p>
+        </div>
+      </div>
+      <div class="bg-white/5 p-4 rounded-lg border border-white/10 space-y-2 text-sm">
+        <div class="text-slate-300 font-medium">Algorithmic Overlap Explanation:</div>
+        <p class="text-slate-200">
+          "Strong alignment in <span class="text-[#0E7C86] font-semibold">C++</span>, <span class="text-[#0E7C86] font-semibold">SQL</span>, and <span class="text-[#0E7C86] font-semibold">REST APIs</span>. Mentor possesses advanced proficiency exceeding your Intermediate requirements."
+        </p>
+      </div>
+      <div class="flex gap-2 pt-2">
+        <span class="badge bg-white/10 text-white text-xs">Distributed Systems</span>
+        <span class="badge bg-white/10 text-white text-xs">Linux Internals</span>
+        <span class="badge bg-white/10 text-white text-xs">System Design</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Features Grid -->
+  <section class="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-3 gap-8">
+    <div class="card space-y-4">
+      <div class="w-12 h-12 rounded-lg bg-[#0E7C86]/10 flex items-center justify-center text-[#0E7C86]">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+      </div>
+      <h3 class="text-xl font-bold">Weighted Mentorship Matcher</h3>
+      <p class="text-sm text-[#64748B] leading-relaxed">
+        Our C++ OOP <code class="text-xs bg-slate-100 p-1 rounded">MatchEngine</code> delegates scoring to strategy objects, calculating weighted skill-overlap percentages and generating transparent explanations.
+      </p>
+      <a href="alumni-dashboard.html" class="text-[#0E7C86] font-semibold text-sm inline-flex items-center gap-1 hover:underline">View Mentors &rarr;</a>
+    </div>
+
+    <div class="card space-y-4">
+      <div class="w-12 h-12 rounded-lg bg-[#0E7C86]/10 flex items-center justify-center text-[#0E7C86]">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+      </div>
+      <h3 class="text-xl font-bold">AI-Assisted Roadmap Generator</h3>
+      <p class="text-sm text-[#64748B] leading-relaxed">
+        Performs algorithmic skill-gap diffing against role requirement matrices to produce actionable, month-by-month learning milestones and project blueprints.
+      </p>
+      <a href="roadmap.html" class="text-[#0E7C86] font-semibold text-sm inline-flex items-center gap-1 hover:underline">Generate Roadmap &rarr;</a>
+    </div>
+
+    <div class="card space-y-4">
+      <div class="w-12 h-12 rounded-lg bg-[#0E7C86]/10 flex items-center justify-center text-[#0E7C86]">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+      </div>
+      <h3 class="text-xl font-bold">Placement Interview Simulator</h3>
+      <p class="text-sm text-[#64748B] leading-relaxed">
+        Practice timed technical MCQs stored in SQLite and compile live C++ code snippets server-side inside a secure execution sandbox.
+      </p>
+      <a href="simulation.html" class="text-[#0E7C86] font-semibold text-sm inline-flex items-center gap-1 hover:underline">Start Simulation &rarr;</a>
+    </div>
+  </section>
+
+  <!-- Modal Overlay for Login / Signup -->
+  <div id="modal-overlay" class="modal-overlay">
+    <div class="modal-content relative">
+      <button id="btn-close-modal" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 font-bold text-xl">&times;</button>
+      <h2 id="modal-title" class="text-2xl font-bold mb-6 text-center">Welcome to SkillSphere</h2>
+      
+      <!-- Login Form -->
+      <form id="form-login" class="space-y-4 hidden">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Email Address</label>
+          <input type="email" id="login-email" class="form-input" placeholder="student@skillsphere.edu" required value="student@skillsphere.edu">
+          <p class="text-xs text-slate-400 mt-1">Demo Tip: Use default seed accounts (password: <code class="bg-slate-100 px-1">password123</code>)</p>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Password</label>
+          <input type="password" id="login-password" class="form-input" placeholder="••••••••" required value="password123">
+        </div>
+        <div id="login-error" class="text-xs text-red-600 hidden font-medium"></div>
+        <button type="submit" class="btn-primary w-full py-3 mt-2">Sign In</button>
+        <div class="text-center text-sm text-slate-500 pt-2">
+          Don't have an account? <a href="#" id="link-switch-signup" class="text-[#0E7C86] font-semibold hover:underline">Create one</a>
+        </div>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="form-signup" class="space-y-4 hidden">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
+          <input type="text" id="signup-name" class="form-input" placeholder="Alex Mercer" required>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Email Address</label>
+          <input type="email" id="signup-email" class="form-input" placeholder="alex@univ.edu" required>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Password (SHA-256 Hashed)</label>
+          <input type="password" id="signup-password" class="form-input" placeholder="••••••••" required>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Graduation Year</label>
+            <input type="number" id="signup-grad-year" class="form-input" value="2026" required>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Role</label>
+            <select id="signup-role" class="form-select">
+              <option value="student">Student</option>
+              <option value="alumni">Alumni Mentor</option>
+            </select>
+          </div>
+        </div>
+        
+        <!-- Dynamic Role Fields -->
+        <div id="fields-student" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Target Role</label>
+            <input type="text" id="signup-target-role" class="form-input" placeholder="Backend Developer">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Interests</label>
+            <input type="text" id="signup-interests" class="form-input" placeholder="Cloud Systems, AI, High-Performance C++">
+          </div>
+        </div>
+
+        <div id="fields-alumni" class="space-y-4 hidden">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Current Company</label>
+            <input type="text" id="signup-company" class="form-input" placeholder="Google / Microsoft">
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Location</label>
+              <input type="text" id="signup-location" class="form-input" placeholder="Seattle, WA">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Domain</label>
+              <input type="text" id="signup-domain" class="form-input" placeholder="Distributed Systems">
+            </div>
+          </div>
+        </div>
+
+        <div id="signup-error" class="text-xs text-red-600 hidden font-medium"></div>
+        <button type="submit" class="btn-primary w-full py-3 mt-2">Create Account & Proceed</button>
+        <div class="text-center text-sm text-slate-500 pt-2">
+          Already registered? <a href="#" id="link-switch-login" class="text-[#0E7C86] font-semibold hover:underline">Sign In</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 SkillSphere Platform • Computer Science Academic Capstone Project • Powered by C++17 OOP, Crow & SQLite</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
